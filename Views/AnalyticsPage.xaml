@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:AutoLog.ViewModels"
+             xmlns:controls="clr-namespace:AutoLog.Controls"
+             x:Class="AutoLog.Views.AnalyticsPage"
+             Title="Аналітика та статистика"
+             BackgroundColor="#1E2433">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{OnIdiom Phone='16,16', Default='28,22'}" Spacing="20" MaximumWidthRequest="980" HorizontalOptions="Fill">
+
+            <!-- ЗАГОЛОВОК -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Фінансова та експлуатаційна аналітика" FontSize="{OnIdiom Phone=21, Default=24}" FontAttributes="Bold" TextColor="#F8FAFC" />
+                <Label Text="Детальний аналіз витрат, вартості кілометра пробігу та фактичної витрати пального" FontSize="13" TextColor="#94A3B8" />
+            </VerticalStackLayout>
+
+            <!-- ФІЛЬТР ПО АВТОМОБІЛЯХ -->
+            <FlexLayout BindableLayout.ItemsSource="{Binding FilterChips}" Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding Title}"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:AnalyticsViewModel}}, Path=SelectVehicleFilterCommand}"
+                                CommandParameter="{Binding .}"
+                                BackgroundColor="{Binding ChipBg}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                HeightRequest="38"
+                                Padding="18,0"
+                                CornerRadius="10"
+                                Margin="0,0,10,8" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <!-- 4 KPI-КАРТКИ (4 в ряд на iPad/Mac/Win, 2x2 на Phone) -->
+            <Grid x:Name="KpiGrid"
+                  ColumnDefinitions="*, *, *, *"
+                  RowDefinitions="Auto, Auto"
+                  ColumnSpacing="{OnIdiom Phone=10, Default=14}"
+                  RowSpacing="{OnIdiom Phone=10, Default=0}">
+
+                <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                        BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="14,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="7" VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Wallet" TintColor="#60A5FA" Size="15" />
+                            <Label Grid.Column="1" Text="ЗАГАЛЬНІ ВИТРАТИ" FontSize="11" FontAttributes="Bold" TextColor="#60A5FA" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                        </Grid>
+                        <Label Text="{Binding TotalSpendDisplay}" FontSize="{OnIdiom Phone=18, Default=21}" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding TotalSpendSub}" FontSize="11" TextColor="#94A3B8" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="{OnIdiom Phone=2, Default=1}" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                        BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="14,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="7" VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Trending" TintColor="#34D399" Size="15" />
+                            <Label Grid.Column="1" Text="ВАРТІСТЬ 1 КМ" FontSize="11" FontAttributes="Bold" TextColor="#34D399" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                        </Grid>
+                        <Label Text="{Binding CostPerKmDisplay}" FontSize="{OnIdiom Phone=18, Default=21}" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding CostPerKmSub}" FontSize="11" TextColor="#94A3B8" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="{OnIdiom Phone=1, Default=0}" Grid.Column="{OnIdiom Phone=0, Default=2}" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                        BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="14,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="7" VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Gauge" TintColor="#FBBF24" Size="15" />
+                            <Label Grid.Column="1" Text="РЕАЛЬНА ВИТРАТА" FontSize="11" FontAttributes="Bold" TextColor="#FBBF24" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                        </Grid>
+                        <Label Text="{Binding AvgConsumptionDisplay}" FontSize="{OnIdiom Phone=18, Default=21}" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding AvgConsumptionSub}" FontSize="11" TextColor="#94A3B8" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="{OnIdiom Phone=1, Default=0}" Grid.Column="{OnIdiom Phone=2, Default=3}" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                        BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="14,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="7" VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Droplet" TintColor="#A78BFA" Size="15" />
+                            <Label Grid.Column="1" Text="ЗАПРАВЛЕНО ВСЬОГО" FontSize="11" FontAttributes="Bold" TextColor="#A78BFA" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                        </Grid>
+                        <Label Text="{Binding TotalVolumeDisplay}" FontSize="{OnIdiom Phone=18, Default=21}" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="{Binding TotalVolumeSub}" FontSize="11" TextColor="#94A3B8" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- БЛОК ІЗ 3 ІНТЕРАКТИВНИМИ ГРАФІКАМИ (Chart.js) -->
+            <WebView Source="{Binding ChartsHtmlSource}"
+                     HeightRequest="{OnIdiom Phone=920, Default=630}"
+                     HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

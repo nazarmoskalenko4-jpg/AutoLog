@@ -34,9 +34,16 @@ public class VehiclesViewModel : INotifyPropertyChanged
     public int TotalVehiclesCount => Vehicles.Count;
     public int EvCount => Vehicles.Count(v => v.EngineType != null && v.EngineType.Contains("EV"));
     public int IceAndHybridCount => Vehicles.Count - EvCount;
-    public string AverageFleetConsumption => Vehicles.Count > 0
-        ? $"{Math.Round(Vehicles.Average(v => v.FuelConsumption > 0 ? v.FuelConsumption : 7.8), 1)} л/кВт"
-        : "0.0";
+    private string _averageFleetConsumption = "—";
+    public string AverageFleetConsumption
+    {
+        get => _averageFleetConsumption;
+        set
+        {
+            _averageFleetConsumption = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AverageFleetConsumption)));
+        }
+    }
 
     public ICommand LoadDataCommand { get; }
     public ICommand AddVehicleCommand { get; }
@@ -71,6 +78,9 @@ public class VehiclesViewModel : INotifyPropertyChanged
         foreach (var v in list)
             Vehicles.Add(v);
 
+        var allRecords = await _database.GetAllFuelRecordsAsync();
+        AverageFleetConsumption = CalculateRealAverageConsumption(allRecords);
+
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WelcomeMessage)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TotalVehiclesCount)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EvCount)));
@@ -104,5 +114,51 @@ public class VehiclesViewModel : INotifyPropertyChanged
             await _database.DeleteVehicleAsync(vehicle);
             await LoadDashboardData();
         }
+    }
+
+    private string CalculateRealAverageConsumption(List<FuelRecord> allRecords)
+    {
+        var distUnit = Preferences.Get("DistanceUnit", "км");
+        double distFactor = distUnit == "милі" ? 0.621371 : 1.0;
+        string unitLabel = distUnit == "милі" ? "л/100 миль" : "л/100 км";
+
+        var consumptions = new List<double>();
+
+        foreach (var group in allRecords.GroupBy(r => r.VehicleId))
+        {
+            var sorted = group.OrderBy(r => r.Odometer).ThenBy(r => r.Id).ToList();
+            int? lastFullOdo = null;
+            double accQty = 0;
+
+            foreach (var rec in sorted)
+            {
+                if (lastFullOdo == null)
+                {
+                    if (rec.IsFullFill)
+                    {
+                        lastFullOdo = rec.Odometer;
+                        accQty = 0;
+                    }
+                }
+                else
+                {
+                    accQty += rec.Quantity;
+                    if (rec.IsFullFill)
+                    {
+                        double distKm = rec.Odometer - lastFullOdo.Value;
+                        if (distKm > 0)
+                            consumptions.Add((accQty / (distKm * distFactor)) * 100.0);
+
+                        lastFullOdo = rec.Odometer;
+                        accQty = 0;
+                    }
+                }
+            }
+        }
+
+        if (consumptions.Count > 0)
+            return $"{Math.Round(consumptions.Average(), 1):F1} {unitLabel}";
+
+        return "—";
     }
 }

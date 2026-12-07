@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:AutoLog.Controls"
              x:Class="AutoLog.Views.AddFuelRecordPage"
              Title="Реєстрація заправки"
              BackgroundColor="#1E2433">
@@ -36,7 +37,10 @@
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="14">
-                    <Label Text="◈  ОБЕРІТЬ МЕРЕЖУ АЗС" FontSize="12" FontAttributes="Bold" TextColor="#60A5FA" CharacterSpacing="1" />
+                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                        <controls:AppIcon Icon="Fuel" TintColor="#60A5FA" Size="16" />
+                        <Label Text="ОБЕРІТЬ МЕРЕЖУ АЗС" FontSize="12" FontAttributes="Bold" TextColor="#60A5FA" CharacterSpacing="1" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
 
                     <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
                         <Button Text="UPG" Command="{Binding SelectStationCommand}" CommandParameter="UPG"
@@ -69,7 +73,7 @@
                             </Border.StrokeShape>
                             <Entry Placeholder="Напр., БРСМ, KLO, Socar, YASNO..." Text="{Binding CustomStationName}" TextColor="White" PlaceholderColor="#94A3B8" BackgroundColor="Transparent" />
                         </Border>
-                        <Label Text="✦ Для користувацьких станцій оцінювання недоступне, оскільки вони не входять до загального рейтингу мереж." FontSize="12" TextColor="#94A3B8" />
+                        <Label Text="Для користувацьких станцій оцінювання недоступне, оскільки вони не входять до загального рейтингу мереж." FontSize="12" TextColor="#94A3B8" />
                     </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
@@ -81,7 +85,10 @@
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="◈  ДАНІ З ЧЕКА ТА ОДОМЕТРА" FontSize="12" FontAttributes="Bold" TextColor="#34D399" CharacterSpacing="1" />
+                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                        <controls:AppIcon Icon="Receipt" TintColor="#34D399" Size="16" />
+                        <Label Text="ДАНІ З ЧЕКА ТА ОДОМЕТРА" FontSize="12" FontAttributes="Bold" TextColor="#34D399" CharacterSpacing="1" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
 
                     <Grid ColumnDefinitions="*, *, *" ColumnSpacing="14">
                         <VerticalStackLayout Grid.Column="0" Spacing="6">
@@ -130,14 +137,17 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- КАРТКА 3: ОЦІНКА ЯКОСТІ (Автоматично ховається для "Своя АЗС"!) -->
+            <!-- КАРТКА 3: ОЦІНКА ЯКОСТІ (Автоматично ховається для "Своя АЗС") -->
             <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="22"
                     IsVisible="{Binding CanRateStation}">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="18" />
                 </Border.StrokeShape>
                 <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
-                    <Label Text="✦  ОЦІНІТЬ ЯКІСТЬ ПАЛЬНОГО НА ЦІЙ МЕРЕЖІ АЗС" FontSize="12" FontAttributes="Bold" TextColor="#FBBF24" CharacterSpacing="1" HorizontalOptions="Center" />
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                        <controls:AppIcon Icon="Star" TintColor="#FBBF24" Size="16" />
+                        <Label Text="ОЦІНІТЬ ЯКІСТЬ ПАЛЬНОГО НА ЦІЙ МЕРЕЖІ АЗС" FontSize="12" FontAttributes="Bold" TextColor="#FBBF24" CharacterSpacing="1" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
 
                     <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
                         <Button Text="{Binding Star1}" Command="{Binding SetRatingCommand}" CommandParameter="1" FontSize="30" TextColor="#FBBF24" BackgroundColor="#313B54" WidthRequest="52" HeightRequest="52" CornerRadius="12" Padding="0" />

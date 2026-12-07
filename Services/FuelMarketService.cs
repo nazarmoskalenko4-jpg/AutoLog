@@ -144,7 +144,7 @@ public class FuelMarketService
 
         result.Add(new StationWidgetInfo
         {
-            Name = "⚡ Зарядка EV",
+            Name = "Зарядка EV",
             AccentColor = "#06B6D4",
             AverageRating = 5.0,
             RatingCount = 0,
@@ -443,5 +443,28 @@ public class FuelMarketService
             Console.WriteLine($"[AutoLog] HTML збережено: {path}");
         }
         catch { }
+    }
+
+    /// <summary>
+    /// Повертає словник живих цін у гривнях: [Назва АЗС][Тип пального] = ціна
+    /// </summary>
+    public async Task<Dictionary<string, Dictionary<string, double>>> GetNumericPricesUahAsync()
+    {
+        var raw = await LoadFuelPricesAsync();
+        var result = new Dictionary<string, Dictionary<string, double>>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var station in raw)
+        {
+            var fuelDict = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in station.Value)
+            {
+                fuelDict[item.Fuel] = item.Uah;
+            }
+
+            if (fuelDict.Count > 0)
+                result[station.Key] = fuelDict;
+        }
+
+        return result;
     }
 }

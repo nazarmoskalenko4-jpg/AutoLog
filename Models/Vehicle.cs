@@ -25,10 +25,10 @@ public class Vehicle
     public bool HasDirectInjection { get; set; } // Пряме впорскування GDI/TSI (потребує мийних присадок)
     public bool HasDpf { get; set; } // Сажовий фільтр для дизеля
 
-    [Ignore]
-    public string VehicleIcon => (EngineType != null && EngineType.Contains("EV")) ? "⚡" 
-                               : (EngineType != null && EngineType.Contains("Hybrid")) ? "❖" 
-                               : "◈";
+   [Ignore]
+    public string VehicleIcon => (EngineType != null && EngineType.Contains("EV")) ? "Bolt"
+                               : (EngineType != null && EngineType.Contains("Hybrid")) ? "Leaf"
+                               : "Car";
 
     [Ignore]
     public string SpecsSummary

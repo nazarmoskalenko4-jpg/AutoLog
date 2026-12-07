@@ -10,6 +10,7 @@
 
     <ShellContent Title="Мій автопарк" ContentTemplate="{DataTemplate views:VehiclesPage}" Route="VehiclesPage" />
     <ShellContent Title="Калькулятор АЗС" ContentTemplate="{DataTemplate views:OptimizerPage}" Route="OptimizerPage" />
+    <ShellContent Title="Аналітика та графіки" ContentTemplate="{DataTemplate views:AnalyticsPage}" Route="AnalyticsPage" />
     <ShellContent Title="Параметри системи" ContentTemplate="{DataTemplate views:SettingsPage}" Route="SettingsPage" />
 
 </Shell>

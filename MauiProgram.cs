@@ -9,7 +9,22 @@ public static class MauiProgram
 {
 	public static MauiApp CreateMauiApp()
 	{
+		#if IOS
+SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_sqlite3());
+SQLitePCL.raw.FreezeProvider(true);
+#else
+SQLitePCL.Batteries_V2.Init();
+#endif
 		var builder = MauiApp.CreateBuilder();
+		#if IOS
+Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping(nameof(Microsoft.Maui.IEntry.IsPassword), (handler, view) =>
+{
+    if (view.IsPassword)
+    {
+        handler.PlatformView.TextContentType = UIKit.UITextContentType.OneTimeCode;
+    }
+});
+#endif
 		builder
 			.UseMauiApp<App>()
 			.ConfigureFonts(fonts =>
@@ -49,6 +64,10 @@ public static class MauiProgram
 		builder.Services.AddSingleton<CarCatalogService>();
 
 		builder.Services.AddSingleton<FuelMarketService>();
+		builder.Services.AddSingleton<GeoStationService>();
+
+		builder.Services.AddTransient<AnalyticsViewModel>();
+        builder.Services.AddTransient<AnalyticsPage>();
 
 		return builder.Build();
 	}

@@ -1,71 +1,140 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                xmlns:views="clr-namespace:AutoLog.Views"
-                x:Class="AutoLog.Views.OptimizerPage"
-                Title="Калькулятор вигоди АЗС"
-                BackgroundColor="#1E2433">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:AutoLog.Controls"
+             x:Class="AutoLog.Views.OptimizerPage"
+             Title="Калькулятор вигоди АЗС"
+             BackgroundColor="#1E2433">
 
     <ScrollView>
-        <VerticalStackLayout Padding="28,22" Spacing="20" MaximumWidthRequest="720" HorizontalOptions="Fill">
-            <VerticalStackLayout Spacing="4">
-                <Label Text="Калькулятор економічної доцільності АЗС" FontSize="24" FontAttributes="Bold" TextColor="#F8FAFC" />
-                <Label Text="Розрахунок чистої вигоди поїздки на віддалену станцію з урахуванням витрат на дорогу туди й назад" FontSize="13" TextColor="#94A3B8" />
-            </VerticalStackLayout>
+        <VerticalStackLayout Padding="{OnIdiom Phone='16,16', Default='28,22'}" Spacing="20" MaximumWidthRequest="960" HorizontalOptions="Fill">
 
-            <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="22">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
+            <!-- ЗАГОЛОВОК -->
+            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto" RowSpacing="{OnIdiom Phone=6, Default=0}">
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
+                    <Label Text="Гео-оптимізатор вибору АЗС" FontSize="{OnIdiom Phone=22, Default=24}" FontAttributes="Bold" TextColor="#F8FAFC" />
+                    <Label Text="Автоматичний пошук найближчих АЗС на карті та розрахунок чистої вигоди з урахуванням дороги" FontSize="13" TextColor="#94A3B8" />
+                </VerticalStackLayout>
+                <Label Grid.Row="{OnIdiom Phone=1, Default=0}" Grid.Column="{OnIdiom Phone=0, Default=1}" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                       Text="{Binding LocationStatus}" FontSize="12" FontAttributes="Bold" TextColor="#34D399" VerticalOptions="Center" />
+            </Grid>
+
+            <!-- ПАНЕЛЬ ПАРАМЕТРІВ -->
+            <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="{OnIdiom Phone='16', Default='20'}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="❖  ПАРАМЕТРИ АВТОМОБІЛЯ ТА ОБ'ЄМ" FontSize="12" FontAttributes="Bold" TextColor="#60A5FA" CharacterSpacing="1" />
-                    <Grid ColumnDefinitions="*, *" ColumnSpacing="16">
-                        <VerticalStackLayout Grid.Column="0" Spacing="6">
-                            <Label Text="Витрата (л або кВт / 100 км)" FontSize="13" TextColor="#CBD5E1" />
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8" VerticalOptions="Center">
+                        <controls:AppIcon Grid.Column="0" Icon="Fuel" TintColor="#60A5FA" Size="16" />
+                        <Label Grid.Column="1" Text="ТИП ПАЛЬНОГО ТА ПАРАМЕТРИ ПОЇЗДКИ" FontSize="12" FontAttributes="Bold" TextColor="#60A5FA" CharacterSpacing="1" VerticalOptions="Center" />
+                    </Grid>
+
+                    <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                        <Button Text="А-95" Command="{Binding SelectFuelCommand}" CommandParameter="А-95"
+                                BackgroundColor="{Binding A95Bg}" TextColor="White" FontAttributes="Bold"
+                                CornerRadius="10" HeightRequest="40" Padding="20,0" Margin="0,0,10,8" />
+                        <Button Text="А-95+" Command="{Binding SelectFuelCommand}" CommandParameter="А-95+"
+                                BackgroundColor="{Binding A95PlusBg}" TextColor="White" FontAttributes="Bold"
+                                CornerRadius="10" HeightRequest="40" Padding="20,0" Margin="0,0,10,8" />
+                        <Button Text="ДП" Command="{Binding SelectFuelCommand}" CommandParameter="ДП"
+                                BackgroundColor="{Binding DpBg}" TextColor="White" FontAttributes="Bold"
+                                CornerRadius="10" HeightRequest="40" Padding="20,0" Margin="0,0,10,8" />
+                        <Button Text="Газ" Command="{Binding SelectFuelCommand}" CommandParameter="Газ"
+                                BackgroundColor="{Binding GasBg}" TextColor="White" FontAttributes="Bold"
+                                CornerRadius="10" HeightRequest="40" Padding="20,0" Margin="0,0,10,8" />
+                    </FlexLayout>
+
+                    <!-- 10-колонкова адаптивна сітка: 3+3+4 на iPad/Mac/Win, 5+5 і кнопка 10 внизу на Phone -->
+                    <Grid ColumnDefinitions="*, *, *, *, *, *, *, *, *, *"
+                          RowDefinitions="Auto, Auto"
+                          ColumnSpacing="0"
+                          VerticalOptions="End">
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=5, Default=3}"
+                                             Margin="{OnIdiom Phone='0,0,6,0', Default='0,0,14,0'}" Spacing="6">
+                            <Label Text="Витрата авто (л / 100 км)" FontSize="12" TextColor="#CBD5E1" />
                             <Entry Text="{Binding FuelConsumption}" Keyboard="Numeric" BackgroundColor="#313B54" TextColor="White" />
                         </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="6">
-                            <Label Text="Запланований об'єм заправки" FontSize="13" TextColor="#CBD5E1" />
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="{OnIdiom Phone=5, Default=3}" Grid.ColumnSpan="{OnIdiom Phone=5, Default=3}"
+                                             Margin="{OnIdiom Phone='6,0,0,0', Default='0,0,14,0'}" Spacing="6">
+                            <Label Text="Об'єм заправки (літри)" FontSize="12" TextColor="#CBD5E1" />
                             <Entry Text="{Binding RefillVolume}" Keyboard="Numeric" BackgroundColor="#313B54" TextColor="White" />
                         </VerticalStackLayout>
-                    </Grid>
 
-                    <Label Text="◈  ПОРІВНЯННЯ СТАНЦІЙ ТА ВІДСТАНІ" FontSize="12" FontAttributes="Bold" TextColor="#34D399" CharacterSpacing="1" Margin="0,8,0,0" />
-                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="14">
-                        <VerticalStackLayout Grid.Column="0" Spacing="6">
-                            <Label Text="Ціна поруч (грн)" FontSize="13" TextColor="#CBD5E1" />
-                            <Entry Text="{Binding CurrentPrice}" Keyboard="Numeric" BackgroundColor="#313B54" TextColor="White" />
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="6">
-                            <Label Text="Ціна дешевшої АЗС" FontSize="13" TextColor="#CBD5E1" />
-                            <Entry Text="{Binding TargetPrice}" Keyboard="Numeric" BackgroundColor="#313B54" TextColor="White" />
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="2" Spacing="6">
-                            <Label Text="Відстань в 1 бік (км)" FontSize="13" TextColor="#CBD5E1" />
-                            <Entry Text="{Binding Distance}" Keyboard="Numeric" BackgroundColor="#313B54" TextColor="White" />
-                        </VerticalStackLayout>
+                        <Border Grid.Row="{OnIdiom Phone=1, Default=0}"
+                                Grid.Column="{OnIdiom Phone=0, Default=6}"
+                                Grid.ColumnSpan="{OnIdiom Phone=10, Default=4}"
+                                Margin="{OnIdiom Phone='0,14,0,0', Default='0'}"
+                                BackgroundColor="#3B82F6"
+                                StrokeThickness="0"
+                                HeightRequest="44"
+                                Padding="16,0"
+                                VerticalOptions="End">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding FindBestStationCommand}" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="9" HorizontalOptions="Center" VerticalOptions="Center">
+                                <controls:AppIcon Icon="Search" TintColor="White" Size="16" />
+                                <Label Text="{Binding SearchButtonText}" TextColor="White" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
                     </Grid>
-
-                    <Button Text="Розрахувати чисту вигоду маршруту"
-                            Command="{Binding CalculateCommand}"
-                            BackgroundColor="#3B82F6"
-                            TextColor="White"
-                            FontAttributes="Bold"
-                            HeightRequest="50"
-                            CornerRadius="12"
-                            Margin="0,8,0,0" />
                 </VerticalStackLayout>
             </Border>
 
-            <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="22">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
-                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
-                    <Label Text="ВЕРДИКТ ОПТИМІЗАЦІЙНОГО АЛГОРИТМУ" FontSize="11" FontAttributes="Bold" TextColor="#94A3B8" CharacterSpacing="1.2" HorizontalOptions="Center" />
-                    <Label Text="{Binding ResultText}" TextColor="{Binding ResultColor}" FontSize="19" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            <!-- ВЕРДИКТ АЛГОРИТМУ -->
+            <Border BackgroundColor="#1B3A34" Stroke="#10B981" StrokeThickness="1" Padding="20,16">
+                <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding VerdictTitle}" FontSize="18" FontAttributes="Bold" TextColor="#6EE7B7" />
+                    <Label Text="{Binding VerdictSubtitle}" FontSize="13" TextColor="#D1FAE5" />
                 </VerticalStackLayout>
             </Border>
+
+            <!-- ІНТЕРАКТИВНА КАРТА АЗС -->
+            <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" HeightRequest="360">
+                <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                <WebView Source="{Binding MapHtmlSource}"
+                         Navigating="OnMapNavigating"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Fill" />
+            </Border>
+
+            <!-- РЕЙТИНГ ЗНАЙДЕНИХ АЗС ПОРУЧ -->
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="7" VerticalOptions="Center">
+                    <controls:AppIcon Grid.Column="0" Icon="MapPin" TintColor="#94A3B8" Size="15" />
+                    <Label Grid.Column="1" Text="РЕЙТИНГ АЗС ПОРУЧ (ВІД НАЙВИГІДНІШОЇ)" FontSize="12" FontAttributes="Bold" TextColor="#94A3B8" CharacterSpacing="1.2" VerticalOptions="Center" />
+                </Grid>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding RankedStations}" Spacing="10">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="#283147" Stroke="{Binding BorderColor}" StrokeThickness="1" Padding="16,14">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                        <FlexLayout Wrap="Wrap" AlignItems="Center" JustifyContent="Start">
+                                            <Label Text="{Binding Brand}" FontSize="17" FontAttributes="Bold" TextColor="White" Margin="0,0,8,0" />
+                                            <Label Text="{Binding DistanceDisplay}" FontSize="13" TextColor="#93C5FD" VerticalOptions="Center" Margin="0,0,8,0" />
+                                            <Label Text="{Binding BadgeText}" FontSize="11" FontAttributes="Bold" TextColor="#34D399" VerticalOptions="Center" />
+                                        </FlexLayout>
+                                        <Label Text="{Binding Address}" FontSize="12" TextColor="#94A3B8" />
+                                        <Label Text="{Binding TripCostDisplay}" FontSize="12" TextColor="#CBD5E1" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding PriceDisplay}" FontSize="15" FontAttributes="Bold" TextColor="#FBBF24" HorizontalOptions="End" />
+                                        <Label Text="{Binding TotalCostDisplay, StringFormat='Разом: {0}'}" FontSize="13" FontAttributes="Bold" TextColor="#34D399" HorizontalOptions="End" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

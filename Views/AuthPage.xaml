@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:AutoLog.Controls"
              x:Class="AutoLog.Views.AuthPage"
              Shell.NavBarIsVisible="False"
              BackgroundColor="#0B0E14">
 
     <Grid>
-        <!-- ШАР 1: Фотографія на всю сторінку як фон -->
-        <Image Source="{Binding BackgroundImageSource}"
-               Aspect="AspectFill"
-               HorizontalOptions="Fill"
-               VerticalOptions="Fill" />
+        <!-- Нативне фонове зображення з Resources/Images/auth_bg.jpg -->
+<Image x:Name="BgImage"
+       Aspect="AspectFill"
+       HorizontalOptions="Fill"
+       VerticalOptions="Fill" />
 
-        <!-- ШАР 2: Напівпрозоре затемнення поверх фото, щоб меню чітко виділялося -->
-        <BoxView Color="#55151C28"
-                 HorizontalOptions="Fill"
-                 VerticalOptions="Fill" />
+<!-- Затемнення через Grid замість BoxView (Grid ніколи не стає сірим на macOS) -->
+<Grid BackgroundColor="#550F172A"
+      InputTransparent="True" />
 
         <!-- ШАР 3: Центральне меню Входу / Реєстрації поверх фотографії -->
         <ScrollView VerticalOptions="Center" HorizontalOptions="Center">
@@ -37,7 +37,7 @@
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Label Text="🚘" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
+                           <controls:AppIcon Icon="Logo" TintColor="White" Size="20" />
                         </Border>
                         <Label Text="AutoLog" FontSize="22" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
                     </HorizontalStackLayout>

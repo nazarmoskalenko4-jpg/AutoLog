@@ -1,69 +1,104 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                xmlns:views="clr-namespace:AutoLog.Views"
-                xmlns:viewModels="clr-namespace:AutoLog.ViewModels"
-                x:Class="AutoLog.Views.AddVehiclePage"
-                Title="Конфігуратор авто"
-                BackgroundColor="#1E2433">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:AutoLog.Views"
+             xmlns:viewModels="clr-namespace:AutoLog.ViewModels"
+             xmlns:controls="clr-namespace:AutoLog.Controls"
+             x:Class="AutoLog.Views.AddVehiclePage"
+             Title="Конфігуратор авто"
+             BackgroundColor="#1E2433">
 
     <ScrollView>
-        <VerticalStackLayout Padding="24" Spacing="20" MaximumWidthRequest="760" HorizontalOptions="Fill">
+        <VerticalStackLayout Padding="{OnIdiom Phone='16,16', Default='24'}" Spacing="20" MaximumWidthRequest="760" HorizontalOptions="Fill">
 
             <VerticalStackLayout Spacing="4">
                 <Button Text="‹  Назад до автопарку"
-        Clicked="OnBackClicked"
-        BackgroundColor="#283147"
-        TextColor="#E2E8F0"
-        BorderColor="#3B4764"
-        BorderWidth="1"
-        FontAttributes="Bold"
-        HorizontalOptions="Start"
-        HeightRequest="40"
-        Padding="16,0"
-        CornerRadius="10" />
-                <Label Text="Конфігурація транспортного засобу" FontSize="24" FontAttributes="Bold" TextColor="White" />
+                        Clicked="OnBackClicked"
+                        BackgroundColor="#283147"
+                        TextColor="#E2E8F0"
+                        BorderColor="#3B4764"
+                        BorderWidth="1"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Start"
+                        HeightRequest="40"
+                        Padding="16,0"
+                        CornerRadius="10" />
+                <Label Text="Конфігурація транспортного засобу" FontSize="{OnIdiom Phone=21, Default=24}" FontAttributes="Bold" TextColor="White" />
                 <Label Text="Оберіть параметри з розумного каталогу Топ-100 або налаштуйте специфікацію вручну" FontSize="13" TextColor="#8E95A9" />
             </VerticalStackLayout>
 
             <!-- КАРТКА 1: КАСКАДНИЙ ВИБІР ІЗ КАТАЛОГУ -->
-            <Border BackgroundColor="#181C26" Stroke="#2A3042" StrokeThickness="1" Padding="20">
+            <Border BackgroundColor="#181C26" Stroke="#2A3042" StrokeThickness="1" Padding="{OnIdiom Phone='16', Default='20'}">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="16">
-                    <Grid ColumnDefinitions="*, Auto">
-                        <Label Grid.Column="0" Text="⚡ КРОК 1. ТИП СИЛОВОЇ УСТАНОВКИ" FontSize="12" FontAttributes="Bold" TextColor="#60A5FA" CharacterSpacing="1" />
-                        <Label Grid.Column="1" Text="{Binding CounterText}" FontSize="12" TextColor="#8E95A9" />
+                    <Grid ColumnDefinitions="*, Auto"
+                          RowDefinitions="Auto, Auto"
+                          RowSpacing="{OnIdiom Phone=6, Default=0}"
+                          VerticalOptions="Center">
+                        <Grid Grid.Row="0"
+                              Grid.Column="0"
+                              Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                              ColumnDefinitions="Auto, *"
+                              ColumnSpacing="8"
+                              VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Bolt" TintColor="#60A5FA" Size="15" VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   Text="КРОК 1. ТИП СИЛОВОЇ УСТАНОВКИ"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#60A5FA"
+                                   CharacterSpacing="1"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="WordWrap" />
+                        </Grid>
+                        <Label Grid.Row="{OnIdiom Phone=1, Default=0}"
+                               Grid.Column="{OnIdiom Phone=0, Default=1}"
+                               Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                               Text="{Binding CounterText}"
+                               FontSize="12"
+                               TextColor="#8E95A9"
+                               VerticalOptions="Center" />
                     </Grid>
 
                     <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
-                        <Button Text="🌐 Усі авто" Command="{Binding SelectCategoryCommand}" CommandParameter="Усі"
+                        <Button Text="Усі авто" Command="{Binding SelectCategoryCommand}" CommandParameter="Усі"
                                 BackgroundColor="{Binding AllChipBg}" TextColor="White" FontAttributes="Bold"
                                 CornerRadius="10" HeightRequest="40" Padding="16,0" Margin="0,0,8,8" />
 
-                        <Button Text="⚡ Електро" Command="{Binding SelectCategoryCommand}" CommandParameter="Електро"
+                        <Button Text="Електро" Command="{Binding SelectCategoryCommand}" CommandParameter="Електро"
                                 BackgroundColor="{Binding EvChipBg}" TextColor="White" FontAttributes="Bold"
                                 CornerRadius="10" HeightRequest="40" Padding="16,0" Margin="0,0,8,8" />
 
-                        <Button Text="🔋 Гібрид" Command="{Binding SelectCategoryCommand}" CommandParameter="Гібрид"
+                        <Button Text="Гібрид" Command="{Binding SelectCategoryCommand}" CommandParameter="Гібрид"
                                 BackgroundColor="{Binding HybridChipBg}" TextColor="White" FontAttributes="Bold"
                                 CornerRadius="10" HeightRequest="40" Padding="16,0" Margin="0,0,8,8" />
 
-                        <Button Text="⛽ Бензин" Command="{Binding SelectCategoryCommand}" CommandParameter="Бензин"
+                        <Button Text="Бензин" Command="{Binding SelectCategoryCommand}" CommandParameter="Бензин"
                                 BackgroundColor="{Binding PetrolChipBg}" TextColor="White" FontAttributes="Bold"
                                 CornerRadius="10" HeightRequest="40" Padding="16,0" Margin="0,0,8,8" />
 
-                        <Button Text="🛢️ Дизель" Command="{Binding SelectCategoryCommand}" CommandParameter="Дизель"
+                        <Button Text="Дизель" Command="{Binding SelectCategoryCommand}" CommandParameter="Дизель"
                                 BackgroundColor="{Binding DieselChipBg}" TextColor="White" FontAttributes="Bold"
                                 CornerRadius="10" HeightRequest="40" Padding="16,0" Margin="0,0,8,8" />
                     </FlexLayout>
 
-                    <!-- Крок 2 і Крок 3: Кастомні кнопки-списки -->
-                    <Grid ColumnDefinitions="*, *" ColumnSpacing="16">
-                        <VerticalStackLayout Grid.Column="0" Spacing="6">
-                            <Label Text="🏢 КРОК 2. МАРКА АВТО" FontSize="11" FontAttributes="Bold" TextColor="#9CA3AF" />
+                    <!-- Крок 2 і Крок 3: Кастомні кнопки-списки (поруч на iPad/Mac/Win, один під одним на Phone) -->
+                    <Grid ColumnDefinitions="*, *"
+                          RowDefinitions="Auto, Auto"
+                          ColumnSpacing="{OnIdiom Phone=0, Default=16}"
+                          RowSpacing="{OnIdiom Phone=14, Default=0}">
+
+                        <VerticalStackLayout Grid.Row="0"
+                                             Grid.Column="0"
+                                             Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                             Spacing="6">
+                            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="7" VerticalOptions="Center">
+                                <controls:AppIcon Grid.Column="0" Icon="Tag" TintColor="#94A3B8" Size="14" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="КРОК 2. МАРКА АВТО" FontSize="11" FontAttributes="Bold" TextColor="#9CA3AF" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                            </Grid>
                             <Border BackgroundColor="#232838" Stroke="#3B82F6" StrokeThickness="1" Padding="14,12">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="10" />
@@ -71,15 +106,21 @@
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding ToggleBrandDropdownCommand}" />
                                 </Border.GestureRecognizers>
-                                <Grid ColumnDefinitions="*, Auto">
-                                    <Label Grid.Column="0" Text="{Binding SelectedBrandDisplay}" TextColor="White" FontSize="14" VerticalOptions="Center" />
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                                    <Label Grid.Column="0" Text="{Binding SelectedBrandDisplay}" TextColor="White" FontSize="14" VerticalOptions="Center" LineBreakMode="TailTruncation" />
                                     <Label Grid.Column="1" Text="▼" TextColor="#60A5FA" FontSize="12" VerticalOptions="Center" />
                                 </Grid>
                             </Border>
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Column="1" Spacing="6">
-                            <Label Text="🚘 КРОК 3. МОДЕЛЬ ТА ДВИГУН" FontSize="11" FontAttributes="Bold" TextColor="#9CA3AF" />
+                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}"
+                                             Grid.Column="{OnIdiom Phone=0, Default=1}"
+                                             Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                             Spacing="6">
+                            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="7" VerticalOptions="Center">
+                                <controls:AppIcon Grid.Column="0" Icon="Car" TintColor="#94A3B8" Size="15" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="КРОК 3. МОДЕЛЬ ТА ДВИГУН" FontSize="11" FontAttributes="Bold" TextColor="#9CA3AF" VerticalOptions="Center" LineBreakMode="WordWrap" />
+                            </Grid>
                             <Border BackgroundColor="#232838" Stroke="#343B52" StrokeThickness="1" Padding="14,12">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="10" />
@@ -87,7 +128,7 @@
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding ToggleModelDropdownCommand}" />
                                 </Border.GestureRecognizers>
-                                <Grid ColumnDefinitions="*, Auto">
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
                                     <Label Grid.Column="0" Text="{Binding SelectedModelDisplay}" TextColor="White" FontSize="14" VerticalOptions="Center" LineBreakMode="TailTruncation" />
                                     <Label Grid.Column="1" Text="▼" TextColor="#60A5FA" FontSize="12" VerticalOptions="Center" />
                                 </Grid>
@@ -145,31 +186,49 @@
             </Border>
 
             <!-- КАРТКА 2: ТЕХНІЧНІ ПАРАМЕТРИ -->
-            <Border BackgroundColor="#181C26" Stroke="#2A3042" StrokeThickness="1" Padding="20">
+            <Border BackgroundColor="#181C26" Stroke="#2A3042" StrokeThickness="1" Padding="{OnIdiom Phone='16', Default='20'}">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
 
-                <VerticalStackLayout Spacing="16">
-                    <Label Text="📋 ПАСПОРТНІ ДАНІ ТРАНСПОРТНОГО ЗАСОБУ" FontSize="12" FontAttributes="Bold" TextColor="#10B981" CharacterSpacing="1" />
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8" VerticalOptions="Center">
+                        <controls:AppIcon Grid.Column="0" Icon="FileText" TintColor="#34D399" Size="15" VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Text="ПАСПОРТНІ ДАНІ ТРАНСПОРТНОГО ЗАСОБУ"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#34D399"
+                               CharacterSpacing="1"
+                               VerticalOptions="Center"
+                               LineBreakMode="WordWrap" />
+                    </Grid>
 
-                    <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="16" RowSpacing="14">
-                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="6">
+                    <Grid ColumnDefinitions="*, *"
+                          RowDefinitions="Auto, Auto"
+                          ColumnSpacing="{OnIdiom Phone=0, Default=16}"
+                          RowSpacing="{OnIdiom Phone=14, Default=0}">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="6">
                             <Label Text="Марка" FontSize="12" TextColor="#8E95A9" />
                             <Entry Placeholder="Напр., Toyota" Text="{Binding Make}" BackgroundColor="#232838" TextColor="White" PlaceholderColor="#6B7280" />
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6">
+                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}" Grid.Column="{OnIdiom Phone=0, Default=1}" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="6">
                             <Label Text="Модель та комплектація" FontSize="12" TextColor="#8E95A9" />
                             <Entry Placeholder="Напр., Camry 2.5 Hybrid" Text="{Binding Model}" BackgroundColor="#232838" TextColor="White" PlaceholderColor="#6B7280" />
                         </VerticalStackLayout>
+                    </Grid>
 
-                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="6">
+                    <Grid ColumnDefinitions="*, *"
+                          RowDefinitions="Auto, Auto"
+                          ColumnSpacing="{OnIdiom Phone=0, Default=16}"
+                          RowSpacing="{OnIdiom Phone=14, Default=0}">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="6">
                             <Label Text="Рік випуску" FontSize="12" TextColor="#8E95A9" />
                             <Entry Placeholder="2020" Text="{Binding Year}" Keyboard="Numeric" BackgroundColor="#232838" TextColor="White" />
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6">
+                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}" Grid.Column="{OnIdiom Phone=0, Default=1}" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="6">
                             <Label Text="Паспортна витрата (л або кВт / 100 км)" FontSize="12" TextColor="#8E95A9" />
                             <Entry Placeholder="7.5" Text="{Binding FuelConsumption}" Keyboard="Numeric" BackgroundColor="#232838" TextColor="White" />
                         </VerticalStackLayout>
@@ -178,42 +237,64 @@
             </Border>
 
             <!-- КАРТКА 3: КОНФІГУРАЦІЯ ДЛЯ ЕКСПЕРТНОЇ СИСТЕМИ -->
-            <Border BackgroundColor="#181C26" Stroke="#2A3042" StrokeThickness="1" Padding="20">
+            <Border BackgroundColor="#181C26" Stroke="#2A3042" StrokeThickness="1" Padding="{OnIdiom Phone='16', Default='20'}">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="12">
-                    <Label Text="🧠 ПАРАМЕТРИ ДВИГУНА (ДЛЯ ЕКСПЕРТНОЇ СИСТЕМИ)" FontSize="12" FontAttributes="Bold" TextColor="#F59E0B" CharacterSpacing="1" />
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8" VerticalOptions="Center">
+                        <controls:AppIcon Grid.Column="0" Icon="Cpu" TintColor="#FBBF24" Size="16" VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Text="ПАРАМЕТРИ ДВИГУНА (ДЛЯ ЕКСПЕРТНОЇ СИСТЕМИ)"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#FBBF24"
+                               CharacterSpacing="1"
+                               VerticalOptions="Center"
+                               LineBreakMode="WordWrap" />
+                    </Grid>
                     <Label Text="Визначаються автоматично при виборі авто з каталогу" FontSize="12" TextColor="#6B7280" Margin="0,0,0,4" />
 
-                    <Grid ColumnDefinitions="*, Auto" Padding="12,8" BackgroundColor="#232838">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="🚀 Турбонагнітач (Turbo / Bi-Turbo)" FontSize="14" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="Потребує високооктанового пального для захисту від детонації" FontSize="11" TextColor="#8E95A9" />
-                        </VerticalStackLayout>
-                        <Switch Grid.Column="1" IsToggled="{Binding HasTurbo}" OnColor="#3B82F6" />
-                    </Grid>
+                    <Border BackgroundColor="#232838" StrokeThickness="0" Padding="14,10">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="14" VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Wind" TintColor="#60A5FA" Size="18" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="Турбонагнітач (Turbo / Bi-Turbo)" FontSize="14" FontAttributes="Bold" TextColor="White" />
+                                <Label Text="Потребує високооктанового пального для захисту від детонації" FontSize="11" TextColor="#8E95A9" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="2" IsToggled="{Binding HasTurbo}" OnColor="#3B82F6" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
 
-                    <Grid ColumnDefinitions="*, Auto" Padding="12,8" BackgroundColor="#232838">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="💉 Пряме впорскування пального (GDI / TSI / FSI)" FontSize="14" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="Рекомендовано пальне з мийними присадками для захисту клапанів" FontSize="11" TextColor="#8E95A9" />
-                        </VerticalStackLayout>
-                        <Switch Grid.Column="1" IsToggled="{Binding HasDirectInjection}" OnColor="#3B82F6" />
-                    </Grid>
+                    <Border BackgroundColor="#232838" StrokeThickness="0" Padding="14,10">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="14" VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Sliders" TintColor="#A78BFA" Size="18" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="Пряме впорскування пального (GDI / TSI / FSI)" FontSize="14" FontAttributes="Bold" TextColor="White" />
+                                <Label Text="Рекомендовано пальне з мийними присадками для захисту клапанів" FontSize="11" TextColor="#8E95A9" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="2" IsToggled="{Binding HasDirectInjection}" OnColor="#3B82F6" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
 
-                    <Grid ColumnDefinitions="*, Auto" Padding="12,8" BackgroundColor="#232838">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="💨 Сажовий фільтр (DPF / Євро-5+)" FontSize="14" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="Чутливий до вмісту сірки та низьких температур узимку" FontSize="11" TextColor="#8E95A9" />
-                        </VerticalStackLayout>
-                        <Switch Grid.Column="1" IsToggled="{Binding HasDpf}" OnColor="#3B82F6" />
-                    </Grid>
+                    <Border BackgroundColor="#232838" StrokeThickness="0" Padding="14,10">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="14" VerticalOptions="Center">
+                            <controls:AppIcon Grid.Column="0" Icon="Shield" TintColor="#34D399" Size="18" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="Сажовий фільтр (DPF / Євро-5+)" FontSize="14" FontAttributes="Bold" TextColor="White" />
+                                <Label Text="Чутливий до вмісту сірки та низьких температур узимку" FontSize="11" TextColor="#8E95A9" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="2" IsToggled="{Binding HasDpf}" OnColor="#3B82F6" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
                 </VerticalStackLayout>
             </Border>
 
-            <Button Text="💾 Зберегти автомобіль у Гараж"
+            <Button Text="Зберегти автомобіль у Гараж"
                     Command="{Binding SaveCommand}"
                     BackgroundColor="#3B82F6"
                     TextColor="White"

@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                xmlns:views="clr-namespace:AutoLog.Views"
-                xmlns:viewModels="clr-namespace:AutoLog.ViewModels"
-                xmlns:converters="clr-namespace:AutoLog.Converters"
-                x:Class="AutoLog.Views.FuelHistoryPage"
-                Title="Сервісний журнал та поради"
-                BackgroundColor="#1E2433">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:AutoLog.Views"
+             xmlns:viewModels="clr-namespace:AutoLog.ViewModels"
+             xmlns:converters="clr-namespace:AutoLog.Converters"
+             xmlns:controls="clr-namespace:AutoLog.Controls"
+             x:Class="AutoLog.Views.FuelHistoryPage"
+             Title="Сервісний журнал та поради"
+             BackgroundColor="#1E2433">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -14,58 +15,91 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto, Auto, *" Padding="28,22" MaximumWidthRequest="920" HorizontalOptions="Fill">
+    <Grid RowDefinitions="Auto, Auto, *"
+          Padding="{OnIdiom Phone='16,14', Default='28,22'}"
+          MaximumWidthRequest="920"
+          HorizontalOptions="Fill">
 
         <!-- РЯДОК 0: Кнопка Назад + Заголовок авто + Кнопка Додати заправку -->
-        <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16" Margin="0,0,0,20" VerticalOptions="Center">
-            <Button Grid.Column="0"
-                    Text="‹  До автопарку"
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto, *, Auto"
+              RowDefinitions="Auto, Auto"
+              ColumnSpacing="{OnIdiom Phone=10, Default=16}"
+              RowSpacing="{OnIdiom Phone=12, Default=0}"
+              Margin="{OnIdiom Phone='0,0,0,14', Default='0,0,0,20'}"
+              VerticalOptions="Center">
+
+            <Button Grid.Row="0"
+                    Grid.Column="0"
+                    Text="{OnIdiom Phone='‹ До автопарку', Default='‹  До автопарку'}"
                     Clicked="OnBackClicked"
                     BackgroundColor="#283147"
                     TextColor="#E2E8F0"
                     BorderColor="#3B4764"
                     BorderWidth="1"
                     FontAttributes="Bold"
-                    FontSize="13"
-                    HeightRequest="44"
-                    Padding="18,0"
+                    FontSize="{OnIdiom Phone=12, Default=13}"
+                    HeightRequest="{OnIdiom Phone=40, Default=44}"
+                    Padding="{OnIdiom Phone='12,0', Default='18,0'}"
                     CornerRadius="12" />
 
-            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                <HorizontalStackLayout Spacing="8">
-                    <Label Text="{Binding Vehicle.Make}" FontSize="22" FontAttributes="Bold" TextColor="#F8FAFC" />
-                    <Label Text="{Binding Vehicle.Model}" FontSize="22" TextColor="#93C5FD" />
-                </HorizontalStackLayout>
+            <VerticalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}"
+                                 Grid.Column="{OnIdiom Phone=0, Default=1}"
+                                 Grid.ColumnSpan="{OnIdiom Phone=3, Default=1}"
+                                 Spacing="2"
+                                 VerticalOptions="Center">
+                <Label FontSize="{OnIdiom Phone=19, Default=22}" LineBreakMode="WordWrap">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{Binding Vehicle.Make}" FontAttributes="Bold" TextColor="#F8FAFC" />
+                            <Span Text=" " />
+                            <Span Text="{Binding Vehicle.Model}" TextColor="#93C5FD" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
                 <Label Text="Сервісний журнал заправок, розрахунок витрати та рекомендації" FontSize="12" TextColor="#94A3B8" />
             </VerticalStackLayout>
 
-            <Button Grid.Column="2"
-                    Text="＋  Додати заправку / зарядку"
+            <Button Grid.Row="0"
+                    Grid.Column="2"
+                    Text="{OnIdiom Phone='＋ Заправка / зарядка', Default='＋  Додати заправку / зарядку'}"
                     Command="{Binding AddRecordCommand}"
                     BackgroundColor="#3B82F6"
                     TextColor="White"
                     FontAttributes="Bold"
-                    FontSize="13"
-                    HeightRequest="44"
-                    Padding="20,0"
+                    FontSize="{OnIdiom Phone=12, Default=13}"
+                    HeightRequest="{OnIdiom Phone=40, Default=44}"
+                    Padding="{OnIdiom Phone='14,0', Default='20,0'}"
                     CornerRadius="12" />
         </Grid>
 
         <!-- РЯДОК 1: БЛОК ЕКСПЕРТНОЇ СИСТЕМИ В СУЧАСНОМУ ТЕМНО-СЛАНЦЕВОМУ СТИЛІ -->
-        <Border Grid.Row="1" BackgroundColor="#252E42" Stroke="#3B82F6" StrokeThickness="1" Padding="20,16" Margin="0,0,0,20">
+        <Border Grid.Row="1"
+                BackgroundColor="#252E42"
+                Stroke="#3B82F6"
+                StrokeThickness="1"
+                Padding="{OnIdiom Phone='14,12', Default='20,16'}"
+                Margin="{OnIdiom Phone='0,0,0,14', Default='0,0,0,20'}">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="16" />
             </Border.StrokeShape>
             <VerticalStackLayout Spacing="10">
-                <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
-                    <Border BackgroundColor="#1D4ED8" WidthRequest="28" HeightRequest="28" StrokeThickness="0">
+                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10" VerticalOptions="Center">
+                    <Border Grid.Column="0" BackgroundColor="#1D4ED8" WidthRequest="28" HeightRequest="28" StrokeThickness="0" VerticalOptions="Center">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="8" />
                         </Border.StrokeShape>
-                        <Label Text="✦" FontSize="14" TextColor="#93C5FD" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <controls:AppIcon Icon="Cpu" TintColor="White" Size="17" />
                     </Border>
-                    <Label Text="РЕКОМЕНДАЦІЇ ЕКСПЕРТНОЇ СИСТЕМИ ДЛЯ ДВИГУНА" FontSize="12" FontAttributes="Bold" TextColor="#93C5FD" CharacterSpacing="1" VerticalOptions="Center" />
-                </HorizontalStackLayout>
+                    <Label Grid.Column="1"
+                           Text="РЕКОМЕНДАЦІЇ ЕКСПЕРТНОЇ СИСТЕМИ ДЛЯ ДВИГУНА"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="#93C5FD"
+                           CharacterSpacing="1"
+                           VerticalOptions="Center"
+                           LineBreakMode="WordWrap" />
+                </Grid>
 
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recommendations}" Spacing="6">
                     <BindableLayout.ItemTemplate>
@@ -80,12 +114,12 @@
         <!-- РЯДОК 2: СПИСОК ЗАПРАВОК / ЗАРЯДОК -->
         <CollectionView Grid.Row="2" ItemsSource="{Binding Records}">
             <CollectionView.EmptyView>
-                <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="40" VerticalOptions="Center">
+                <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="32" VerticalOptions="Center">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18" />
                     </Border.StrokeShape>
                     <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
-                        <Label Text="◈" FontSize="42" TextColor="#60A5FA" HorizontalOptions="Center" />
+                        <controls:AppIcon Icon="Fuel" TintColor="#60A5FA" Size="22" />
                         <Label Text="Записів про заправку ще немає" FontSize="18" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
                         <Label Text="Натисніть «＋ Додати заправку / зарядку», щоб почати розрахунок реальної витрати" FontSize="13" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
@@ -108,27 +142,47 @@
                             </SwipeItems>
                         </SwipeView.RightItems>
 
-                        <Border BackgroundColor="#283147" Stroke="#3B4764" StrokeThickness="1" Padding="20,16">
+                        <Border BackgroundColor="#283147"
+                                Stroke="#3B4764"
+                                StrokeThickness="1"
+                                Padding="{OnIdiom Phone='14,14', Default='20,16'}">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="16" />
                             </Border.StrokeShape>
 
-                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16" VerticalOptions="Center">
+                            <Grid ColumnDefinitions="Auto, *, Auto"
+                                  RowDefinitions="Auto, Auto, Auto"
+                                  ColumnSpacing="{OnIdiom Phone=12, Default=16}"
+                                  RowSpacing="4"
+                                  VerticalOptions="Center">
+
                                 <!-- Ліва іконка чека -->
-                                <Border Grid.Column="0" BackgroundColor="#33405E" Stroke="#475577" StrokeThickness="1" WidthRequest="50" HeightRequest="50">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="14" />
-                                    </Border.StrokeShape>
-                                    <Label Text="◈" FontSize="20" TextColor="#60A5FA" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Border Grid.Row="0"
+                                        Grid.RowSpan="{OnIdiom Phone=1, Default=2}"
+                                        Grid.Column="0"
+                                        BackgroundColor="#33405E"
+                                        Stroke="#475577"
+                                        StrokeThickness="1"
+                                        WidthRequest="{OnIdiom Phone=46, Default=52}"
+                                        HeightRequest="{OnIdiom Phone=46, Default=52}"
+                                        VerticalOptions="Center">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                    <controls:AppIcon Icon="Fuel" TintColor="#60A5FA" Size="22" />
                                 </Border>
 
-                                <!-- Центральна інформація: Станція, Дата, Зірки, Об'єм -->
-                                <VerticalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center">
-                                    <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
-                                        <Label Text="{Binding StationName}" FontSize="18" FontAttributes="Bold" TextColor="#F8FAFC" />
-                                        <Label Text="{Binding QualityStars}" FontSize="14" TextColor="#FBBF24" VerticalOptions="Center" />
-                                        <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}" FontSize="12" TextColor="#94A3B8" VerticalOptions="Center" />
-                                    </HorizontalStackLayout>
+                                <!-- Центральна інформація: Станція, Зірки, Дата, Об'єм -->
+                                <VerticalStackLayout Grid.Row="0"
+                                                     Grid.RowSpan="{OnIdiom Phone=1, Default=2}"
+                                                     Grid.Column="1"
+                                                     Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                                     Spacing="5"
+                                                     VerticalOptions="Center">
+
+                                    <FlexLayout Wrap="Wrap" AlignItems="Center" JustifyContent="Start">
+                                        <Label Text="{Binding StationName}" FontSize="{OnIdiom Phone=17, Default=18}" FontAttributes="Bold" TextColor="#F8FAFC" Margin="0,0,10,2" />
+                                        <Label Text="{Binding QualityStars}" FontSize="14" TextColor="#FBBF24" VerticalOptions="Center" Margin="0,0,10,2" />
+                                        <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}" FontSize="12" TextColor="#94A3B8" VerticalOptions="Center" Margin="0,0,0,2" />
+                                    </FlexLayout>
 
                                     <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
                                         <Label Text="{Binding Quantity, StringFormat='{0} од.'}" FontSize="14" FontAttributes="Bold" TextColor="#CBD5E1" />
@@ -143,32 +197,52 @@
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="8" />
                                         </Border.StrokeShape>
-                                        <HorizontalStackLayout Spacing="6">
-                                            <Label Text="✦ Реальна витрата:" FontSize="12" FontAttributes="Bold" TextColor="#6EE7B7" />
-                                            <Label Text="{Binding DisplayConsumption, StringFormat='{0:F1}'}" FontSize="12" FontAttributes="Bold" TextColor="#A7F3D0" />
-                                            <Label Text="{Binding ConsumptionLabel}" FontSize="12" FontAttributes="Bold" TextColor="#A7F3D0" />
-                                        </HorizontalStackLayout>
+                                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="6" VerticalOptions="Center">
+                                            <controls:AppIcon Grid.Column="0" Icon="Gauge" TintColor="#34D399" Size="14" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" FontSize="12" FontAttributes="Bold" TextColor="#A7F3D0" VerticalOptions="Center" LineBreakMode="WordWrap">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="Реальна витрата: " />
+                                                        <Span Text="{Binding DisplayConsumption, StringFormat='{0:F1}'}" />
+                                                        <Span Text=" " />
+                                                        <Span Text="{Binding ConsumptionLabel}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                        </Grid>
                                     </Border>
                                 </VerticalStackLayout>
 
-                                <!-- Права колонка: Загальна сума та Пробіг -->
-                                <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End" VerticalOptions="Center">
-                                    <HorizontalStackLayout Spacing="4" HorizontalOptions="End">
-                                        <Label Text="{Binding DisplayTotalCost}" FontSize="19" FontAttributes="Bold" TextColor="#34D399" />
-                                        <Label Text="{Binding Currency}" FontSize="14" FontAttributes="Bold" TextColor="#34D399" VerticalOptions="End" Margin="0,0,0,2" />
+                                <!-- Загальна сума (на Mac/iPad зверху праворуч, на Phone в нижньому рядку праворуч) -->
+                                <HorizontalStackLayout Grid.Row="{OnIdiom Phone=2, Default=0}"
+                                                       Grid.Column="2"
+                                                       Spacing="4"
+                                                       HorizontalOptions="End"
+                                                       VerticalOptions="{OnIdiom Phone=Center, Default=End}"
+                                                       Margin="{OnIdiom Phone='0,8,0,0', Default='0'}">
+                                    <Label Text="{Binding DisplayTotalCost}" FontSize="{OnIdiom Phone=18, Default=19}" FontAttributes="Bold" TextColor="#34D399" />
+                                    <Label Text="{Binding Currency}" FontSize="14" FontAttributes="Bold" TextColor="#34D399" VerticalOptions="End" Margin="0,0,0,2" />
+                                </HorizontalStackLayout>
+
+                                <!-- Пробіг (на Mac/iPad під сумою праворуч, на Phone в нижньому рядку ліворуч) -->
+                                <Border Grid.Row="{OnIdiom Phone=2, Default=1}"
+                                        Grid.Column="{OnIdiom Phone=0, Default=2}"
+                                        Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                        BackgroundColor="#33405E"
+                                        StrokeThickness="0"
+                                        Padding="10,4"
+                                        HorizontalOptions="{OnIdiom Phone=Start, Default=End}"
+                                        VerticalOptions="{OnIdiom Phone=Center, Default=Start}"
+                                        Margin="{OnIdiom Phone='0,8,0,0', Default='0'}">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <HorizontalStackLayout Spacing="4">
+                                        <Label Text="Одометр:" FontSize="11" TextColor="#94A3B8" />
+                                        <Label Text="{Binding DisplayOdometer}" FontSize="12" FontAttributes="Bold" TextColor="#E2E8F0" />
+                                        <Label Text="{Binding DistanceUnit}" FontSize="11" TextColor="#94A3B8" />
                                     </HorizontalStackLayout>
-
-                                    <Border BackgroundColor="#33405E" StrokeThickness="0" Padding="10,4" HorizontalOptions="End">
-                                        <Border.StrokeShape>
-                                            <RoundRectangle CornerRadius="8" />
-                                        </Border.StrokeShape>
-                                        <HorizontalStackLayout Spacing="4">
-                                            <Label Text="Одометр:" FontSize="11" TextColor="#94A3B8" />
-                                            <Label Text="{Binding DisplayOdometer}" FontSize="12" FontAttributes="Bold" TextColor="#E2E8F0" />
-                                            <Label Text="{Binding DistanceUnit}" FontSize="11" TextColor="#94A3B8" />
-                                        </HorizontalStackLayout>
-                                    </Border>
-                                </VerticalStackLayout>
+                                </Border>
                             </Grid>
                         </Border>
                     </SwipeView>

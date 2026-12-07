@@ -45,5 +45,7 @@
 	</dict>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>AutoLog використовує вашу геолокацію для пошуку найближчих та найвигідніших АЗС на карті.</string>
 </dict>
 </plist>
